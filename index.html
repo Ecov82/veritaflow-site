@@ -38,35 +38,6 @@
         }
     </script>
 
-    <style>
-        /* Estilização customizada da barra de rolagem do chat */
-        .chat-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
-        .chat-scroll::-webkit-scrollbar-track {
-            background: #e5ddd5;
-        }
-        .chat-scroll::-webkit-scrollbar-thumb {
-            background: #b8b0a6;
-            border-radius: 9999px;
-        }
-        /* Fundo padrão inspirado no WhatsApp */
-        .whatsapp-bg {
-            background-color: #EFEAE2;
-            background-image: radial-gradient(#d4cdc3 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-        /* Animação dos pontinhos de digitação */
-        .typing-dot {
-            animation: typing 1.4s infinite ease-in-out both;
-        }
-        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-        @keyframes typing {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
-        }
-    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
 
@@ -91,10 +62,10 @@
             <!-- Links de Navegação Desktop -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
                 <a href="#como-funciona" class="hover:text-emerald-400 transition-colors">Como Funciona</a>
-                <a href="#simulador" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+                <button type="button" data-open-clara class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     Testar IA ao Vivo
-                </a>
+                </button>
                 <a href="#calculadora-roi" class="hover:text-emerald-400 transition-colors">Calculadora de ROI</a>
                 <a href="#implantacao" class="hover:text-emerald-400 transition-colors">Implantação</a>
                 <a href="#faq" class="hover:text-emerald-400 transition-colors">Dúvidas</a>
@@ -145,11 +116,11 @@
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                         </a>
 
-                        <a href="#simulador" 
+                        <button type="button" data-open-clara
                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy-800/80 hover:bg-navy-800 text-white border border-slate-700 font-semibold text-base px-7 py-4 rounded-2xl transition-all">
                             <span>Testar IA Agora</span>
                             <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                        </a>
+                        </button>
                     </div>
 
                     <!-- Métricas de Impacto -->
@@ -289,110 +260,31 @@
     </section>
 
     <!-- =====================================================================
-         SEÇÃO 3: SIMULADOR INTERATIVO DE WHATSAPP IA
+         SEÇÃO 3: DEMONSTRAÇÃO DA CLARA
     ====================================================================== -->
     <section id="simulador" class="py-20 bg-slate-100 border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-10 items-center">
-                
-                <!-- Explicação e Botões Rápidos -->
-                <div class="lg:col-span-5">
-                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 font-bold text-xs uppercase tracking-wider mb-3">
-                        Demonstração Interativa
-                    </span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950 mb-4">
-                        Teste agora a Recepcionista IA da VeritaFlow
-                    </h2>
-                    <p class="text-slate-600 text-base mb-6 leading-relaxed">
-                        Simule uma conversa real como se você fosse um paciente entrando em contato com a <strong>Clínica Odonto & Estética Prime</strong>. Clique em uma das perguntas abaixo ou digite sua própria mensagem no chat ao lado:
-                    </p>
-
-                    <!-- Sugestões de clique rápido -->
-                    <div class="space-y-2.5 mb-8">
-                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Clique para testar um cenário:</p>
-                        
-                        <button onclick="sendQuickPrompt('Qual o valor do clareamento dental?')" 
-                                class="w-full text-left p-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-sm font-medium text-navy-900 transition-all flex items-center justify-between group shadow-sm">
-                            <span>🦷 "Qual o valor do clareamento dental?"</span>
-                            <span class="text-emerald-600 group-hover:translate-x-1 transition-transform">→</span>
-                        </button>
-
-                        <button onclick="sendQuickPrompt('Tem horário para harmonização facial amanhã?')" 
-                                class="w-full text-left p-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-sm font-medium text-navy-900 transition-all flex items-center justify-between group shadow-sm">
-                            <span>✨ "Tem horário para harmonização facial amanhã?"</span>
-                            <span class="text-emerald-600 group-hover:translate-x-1 transition-transform">→</span>
-                        </button>
-
-                        <button onclick="sendQuickPrompt('Quero confirmar minha consulta de amanhã às 14h')" 
-                                class="w-full text-left p-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-sm font-medium text-navy-900 transition-all flex items-center justify-between group shadow-sm">
-                            <span>📅 "Quero confirmar minha consulta de amanhã às 14h"</span>
-                            <span class="text-emerald-600 group-hover:translate-x-1 transition-transform">→</span>
-                        </button>
-
-                        <button onclick="sendQuickPrompt('Vocês atendem convênio ou só particular?')" 
-                                class="w-full text-left p-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-sm font-medium text-navy-900 transition-all flex items-center justify-between group shadow-sm">
-                            <span>💳 "Vocês atendem convênio ou só particular?"</span>
-                            <span class="text-emerald-600 group-hover:translate-x-1 transition-transform">→</span>
-                        </button>
-                    </div>
-
-                    <div class="p-4 rounded-2xl bg-navy-950 text-white text-sm">
-                        <p class="font-semibold text-emerald-400 mb-1">Quer isso rodando no WhatsApp da sua clínica?</p>
-                        <p class="text-slate-300 text-xs mb-3">Personalizamos todo o treinamento com os seus preços, convênios, equipe e regras de agendamento.</p>
-                        <a href="https://wa.me/5543984523800?text=Ol%C3%A1!%20Testei%20a%20Clara%20no%20simulador%20da%20VeritaFlow%20e%20quero%20implantar%20na%20minha%20cl%C3%ADnica." 
-                           target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 text-xs font-bold text-navy-950 bg-emerald-400 hover:bg-emerald-300 px-4 py-2 rounded-lg transition-colors">
-                            Solicitar Projeto Personalizado →
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Interface Realista de Celular / WhatsApp -->
-                <div class="lg:col-span-7">
-                    <div class="max-w-lg mx-auto bg-white rounded-[2rem] shadow-2xl border-4 border-navy-950 overflow-hidden">
-                        <!-- Barra Superior WhatsApp -->
-                        <div class="bg-[#075E54] text-white px-4 py-3.5 flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-emerald-400 text-navy-950 font-extrabold flex items-center justify-center text-sm shadow">
-                                    VF
-                                </div>
-                                <div>
-                                    <div class="flex items-center gap-1.5">
-                                        <h3 class="font-bold text-sm leading-tight">Clara — Assistente VeritaFlow</h3>
-                                        <svg class="w-4 h-4 text-emerald-300 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                                    </div>
-                                    <p id="chat-status" class="text-[11px] text-emerald-200">online • responde instantaneamente</p>
-                                </div>
-                            </div>
-                            <button onclick="resetChat()" title="Reiniciar conversa" class="text-xs bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg transition-colors">
-                                Limpar
-                            </button>
-                        </div>
-
-                        <!-- Área de Mensagens -->
-                        <div id="chat-messages" class="whatsapp-bg h-[390px] overflow-y-auto p-4 space-y-3 chat-scroll flex flex-col">
-                            <!-- Mensagem Inicial -->
-                            <div class="self-start max-w-[85%] bg-white rounded-2xl rounded-tl-none px-4 py-2.5 shadow-sm text-sm text-slate-800">
-                                <p>Olá! 👋 Bem-vindo(a) à <strong>Clínica Odonto & Estética Prime</strong>. Eu sou a Clara, assistente virtual.</p>
-                                <p class="mt-1.5">Como posso ajudar você hoje? Posso tirar dúvidas sobre procedimentos ou agendar sua avaliação!</p>
-                                <span class="block text-[10px] text-slate-400 text-right mt-1">Agora</span>
-                            </div>
-                        </div>
-
-                        <!-- Campo de Digitação -->
-                        <form id="chat-form" class="bg-[#F0F2F5] px-3 py-2.5 flex items-center gap-2 border-t border-slate-200">
-                            <input type="text" id="chat-input" autocomplete="off"
-                                   placeholder="Digite uma mensagem como paciente..." 
-                                   class="flex-1 bg-white text-sm text-slate-800 placeholder-slate-400 px-4 py-2.5 rounded-full border border-slate-200 focus:outline-none focus:border-emerald-500">
-                            <button type="submit" aria-label="Enviar mensagem"
-                                    class="w-10 h-10 rounded-full bg-[#00A884] hover:bg-[#008f6f] text-white flex items-center justify-center shadow transition-transform active:scale-95">
-                                <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-            </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 font-bold text-xs uppercase tracking-wider mb-3">
+                Demonstração interativa
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950 mb-4">
+                Teste agora a Recepcionista IA da VeritaFlow
+            </h2>
+            <p class="text-slate-600 text-base mb-6 leading-relaxed">
+                Converse ao vivo com a Clara, recepcionista virtual da Clínica Odonto &amp; Estética Prime.
+            </p>
+            <button type="button" data-open-clara
+                    class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-base px-7 py-4 rounded-2xl shadow-xl shadow-emerald-500/20 transition-all hover:-translate-y-0.5">
+                Falar com a Clara
+            </button>
+            <p class="text-slate-600 text-sm mt-6">
+                Quer a Clara na sua clínica?
+                <a href="https://wa.me/5543984523800?text=Ol%C3%A1!%20Testei%20a%20Clara%20no%20site%20da%20VeritaFlow%20e%20quero%20implantar%20na%20minha%20cl%C3%ADnica."
+                   target="_blank" rel="noopener noreferrer"
+                   class="font-bold text-emerald-700 hover:text-emerald-600 transition-colors">
+                    Solicitar projeto personalizado →
+                </a>
+            </p>
         </div>
     </section>
 
@@ -637,116 +529,10 @@
     </footer>
 
     <!-- =====================================================================
-         JAVASCRIPT: SIMULADOR WHATSAPP IA & CALCULADORA DE ROI
+         JAVASCRIPT: CALCULADORA DE ROI
     ====================================================================== -->
     <script>
-        // --- 1. LÓGICA DO SIMULADOR DE WHATSAPP IA ---
-        const chatMessages = document.getElementById('chat-messages');
-        const chatForm = document.getElementById('chat-form');
-        const chatInput = document.getElementById('chat-input');
-        const chatStatus = document.getElementById('chat-status');
-
-        function getCurrentTime() {
-            const now = new Date();
-            return now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-        }
-
-        function appendMessage(text, sender = 'bot') {
-            const wrapper = document.createElement('div');
-            if (sender === 'user') {
-                wrapper.className = 'self-end max-w-[85%] bg-[#D9FDD3] rounded-2xl rounded-tr-none px-4 py-2.5 shadow-sm text-sm text-slate-800';
-            } else {
-                wrapper.className = 'self-start max-w-[85%] bg-white rounded-2xl rounded-tl-none px-4 py-2.5 shadow-sm text-sm text-slate-800';
-            }
-            
-            wrapper.innerHTML = `
-                <div class="leading-relaxed">${text}</div>
-                <span class="block text-[10px] text-slate-400 text-right mt-1">${getCurrentTime()} ${sender === 'user' ? '✓✓' : ''}</span>
-            `;
-            chatMessages.appendChild(wrapper);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        function showTypingIndicator() {
-            chatStatus.textContent = 'digitando...';
-            const typingDiv = document.createElement('div');
-            typingDiv.id = 'typing-indicator';
-            typingDiv.className = 'self-start bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm flex items-center gap-1';
-            typingDiv.innerHTML = `
-                <span class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></span>
-                <span class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></span>
-                <span class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></span>
-            `;
-            chatMessages.appendChild(typingDiv);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        function removeTypingIndicator() {
-            chatStatus.textContent = 'online • responde instantaneamente';
-            const indicator = document.getElementById('typing-indicator');
-            if (indicator) indicator.remove();
-        }
-
-        function generateAIResponse(userText) {
-            const msg = userText.toLowerCase();
-
-            if (msg.includes('clareamento') || msg.includes('valor') || msg.includes('preço') || msg.includes('quanto')) {
-                return `Excelente escolha! 😁 Trabalhamos com o <strong>Clareamento Dental a Laser e Moldeira Combinada</strong>, que garante resultados visíveis já nas primeiras sessões.<br><br>Como cada sorriso precisa de uma análise rápida de sensibilidade antes de iniciar, o investimento exato é passado na <strong>Avaliação Inicial</strong> (com condições parceladas em até 10x).<br><br>Tenho horários livres <strong>amanhã às 10h30 ou 16h00</strong>. Qual fica melhor para você?`;
-            }
-
-            if (msg.includes('harmonização') || msg.includes('botox') || msg.includes('estética') || msg.includes('amanhã') || msg.includes('horário')) {
-                return `Temos sim! ✨ Nossa especialista em Harmonização Facial atende amanhã e liberei dois horários na agenda:<br><br>🗓️ <strong>Amanhã às 09h30</strong><br>🗓️ <strong>Amanhã às 15h00</strong><br><br>Qual desses horários você prefere reservar? Já deixo pré-agendado em seu nome!`;
-            }
-
-            if (msg.includes('confirmar') || msg.includes('14h') || msg.includes('remarcar')) {
-                return `✅ <strong>Consulta Confirmada com sucesso!</strong><br><br>Já atualizei seu status na agenda da clínica para <strong>amanhã às 14h00</strong>. Você receberá um lembrete automático 2 horas antes com nossa localização exata.<br><br>Posso ajudar com algo mais?`;
-            }
-
-            if (msg.includes('convênio') || msg.includes('plano') || msg.includes('particular')) {
-                return `Atendemos de forma <strong>particular com reembolso assistido</strong> (emitimos toda a documentação para você solicitar reembolso junto ao seu convênio) e parcelamos tratamentos em até 12x sem juros no cartão. 💳<br><br>Gostaria de agendar uma avaliação sem compromisso para conhecer nossa estrutura?`;
-            }
-
-            if (msg.includes('09h30') || msg.includes('10h30') || msg.includes('15h') || msg.includes('16h') || msg.includes('quero') || msg.includes('sim') || msg.includes('pode')) {
-                return `Perfeito! 🎉 Para concluir seu agendamento automático na agenda da clínica, por favor me informe seu <strong>nome completo</strong>. Assim já disparo sua confirmação no WhatsApp!`;
-            }
-
-            return `Entendi perfeitamente! 😊 Já registrei sua solicitação aqui no sistema da clínica.<br><br>Para te passar a orientação exata e verificar a agenda do especialista, você prefere agendar uma <strong>avaliação presencial</strong> esta semana ou tirar alguma dúvida específica sobre o procedimento?`;
-        }
-
-        function handleUserMessage(text) {
-            if (!text.trim()) return;
-            appendMessage(text, 'user');
-            showTypingIndicator();
-
-            setTimeout(() => {
-                removeTypingIndicator();
-                const reply = generateAIResponse(text);
-                appendMessage(reply, 'bot');
-            }, 900);
-        }
-
-        function sendQuickPrompt(promptText) {
-            handleUserMessage(promptText);
-        }
-
-        chatForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const text = chatInput.value;
-            chatInput.value = '';
-            handleUserMessage(text);
-        });
-
-        function resetChat() {
-            chatMessages.innerHTML = `
-                <div class="self-start max-w-[85%] bg-white rounded-2xl rounded-tl-none px-4 py-2.5 shadow-sm text-sm text-slate-800">
-                    <p>Olá! 👋 Bem-vindo(a) à <strong>Clínica Odonto & Estética Prime</strong>. Eu sou a Clara, assistente virtual.</p>
-                    <p class="mt-1.5">Como posso ajudar você hoje? Posso tirar dúvidas sobre procedimentos ou agendar sua avaliação!</p>
-                    <span class="block text-[10px] text-slate-400 text-right mt-1">${getCurrentTime()}</span>
-                </div>
-            `;
-        }
-
-        // --- 2. LÓGICA DA CALCULADORA DE ROI ---
+        // --- LÓGICA DA CALCULADORA DE ROI ---
         const leadsSlider = document.getElementById('leads-slider');
         const ticketSlider = document.getElementById('ticket-slider');
         const leadsValue = document.getElementById('leads-value');
@@ -779,6 +565,104 @@
         leadsSlider.addEventListener('input', updateROI);
         ticketSlider.addEventListener('input', updateROI);
         updateROI();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
+    <style>
+        :root {
+            --chat--color-primary: #10B981;
+            --chat--color-primary-shade-50: #059669;
+            --chat--color-primary-shade-100: #047857;
+            --chat--color-secondary: #0B162C;
+            --chat--color-secondary-shade-50: #132342;
+            --chat--color-white: #FFFFFF;
+            --chat--color-light: #F8FAFC;
+            --chat--color-light-shade-50: #E2E8F0;
+            --chat--color-light-shade-100: #CBD5E1;
+            --chat--color-medium: #64748B;
+            --chat--color-dark: #0B162C;
+            --chat--window--width: 380px;
+            --chat--window--height: 600px;
+            --chat--window--z-index: 9999;
+            --chat--header--background: #0B162C;
+            --chat--header--color: #FFFFFF;
+            --chat--message--bot--background: #F1F5F9;
+            --chat--message--bot--color: #0B162C;
+            --chat--message--user--background: #10B981;
+            --chat--message--user--color: #06281F;
+            --chat--toggle--background: #10B981;
+            --chat--toggle--hover--background: #34D399;
+            --chat--toggle--active--background: #059669;
+            --chat--toggle--color: #0B162C;
+        }
+
+        #n8n-chat,
+        .n8n-chat-widget,
+        .n8n-chat-widget-button,
+        [class*="chat-window-toggle"] {
+            z-index: 9999 !important;
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --chat--window--width: calc(100vw - 32px);
+                --chat--window--height: min(600px, calc(100vh - 100px));
+            }
+        }
+    </style>
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+        createChat({
+            webhookUrl: 'https://veritaflow.app.n8n.cloud/webhook/eb7ecc55-67fd-484f-b90d-c552813d8fba/chat',
+            mode: 'window',
+            showWelcomeScreen: false,
+            initialMessages: [
+                'Olá! Sou a Clara, recepcionista virtual da OdontoPrime. Como posso ajudar você hoje?'
+            ],
+            i18n: {
+                en: {
+                    title: 'Clara • Recepção Virtual',
+                    subtitle: 'Atendimento automático 24/7',
+                    inputPlaceholder: 'Digite sua mensagem...',
+                }
+            }
+        });
+
+        let chatToggleObserver;
+        let chatOpenRequested = false;
+
+        function openClaraChat() {
+            const toggle = document.querySelector('.n8n-chat-widget-button, [class*="chat-window-toggle"]');
+            if (toggle) {
+                toggle.click();
+                return;
+            }
+
+            chatOpenRequested = true;
+            if (chatToggleObserver) return;
+
+            chatToggleObserver = new MutationObserver(() => {
+                const readyToggle = document.querySelector('.n8n-chat-widget-button, [class*="chat-window-toggle"]');
+                if (!readyToggle || !chatOpenRequested) return;
+
+                chatToggleObserver.disconnect();
+                chatToggleObserver = null;
+                chatOpenRequested = false;
+                readyToggle.click();
+            });
+            chatToggleObserver.observe(document.body, { childList: true, subtree: true });
+
+            window.setTimeout(() => {
+                if (!chatToggleObserver) return;
+                chatToggleObserver.disconnect();
+                chatToggleObserver = null;
+                chatOpenRequested = false;
+            }, 10000);
+        }
+
+        document.querySelectorAll('[data-open-clara]').forEach((button) => {
+            button.addEventListener('click', openClaraChat);
+        });
     </script>
 </body>
 </html>
